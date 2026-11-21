@@ -50,10 +50,20 @@ def fetch_weather() -> dict:
         "forecast_days": 1,
     })
     current = data.get("current", {})
-    if current.get("wind_speed_10m") is None:
-        raise DataFetchError("Weather API returned no wind data.")
-    current["sunset"] = data["daily"]["sunset"][0]
+    for key in ("time", "wind_speed_10m", "wind_direction_10m",
+                "wind_gusts_10m", "is_day"):
+        if current.get(key) is None:
+            raise DataFetchError(f"Weather API returned no '{key}'.")
+    sunsets = data.get("daily", {}).get("sunset") or []
+    if not sunsets or sunsets[0] is None:
+        raise DataFetchError("Weather API returned no sunset time.")
+    current["sunset"] = sunsets[0]
     return current
+
+
+def _or_default(value, default):
+    """Use default only when the value is missing (None), not when it is 0."""
+    return default if value is None else value
 
 
 def get_conditions() -> SeaConditions:
@@ -66,16 +76,17 @@ def get_conditions() -> SeaConditions:
     hours_to_sunset = (sunset - now).total_seconds() / 3600
 
     wave_h = marine["wave_height"]
-    wave_p = marine.get("wave_period") or 0.0
+    wave_p = _or_default(marine.get("wave_period"), 0.0)
 
     return SeaConditions(
         timestamp=now,
         wave_height=wave_h,
-        wave_direction=marine.get("wave_direction") or 0.0,
+        wave_direction=_or_default(marine.get("wave_direction"), 0.0),
         wave_period=wave_p,
         # Fall back to the total wave values if swell data is missing
-        swell_height=marine.get("swell_wave_height") or wave_h,
-        swell_period=marine.get("swell_wave_period") or wave_p,
+        # (a real 0 m swell is kept as 0)
+        swell_height=_or_default(marine.get("swell_wave_height"), wave_h),
+        swell_period=_or_default(marine.get("swell_wave_period"), wave_p),
         wind_speed_kn=weather["wind_speed_10m"],
         wind_direction=weather["wind_direction_10m"],
         wind_gust_kn=weather["wind_gusts_10m"],
