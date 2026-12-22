@@ -26,10 +26,6 @@ How data flows through the system:
 
 ![Level 0 data flow diagram](Diagrams/Data_Flow_Diagram_Level_0.png)
 
-Which part of the code is responsible for what:
-
-![ECB diagram](Diagrams/Entity_Control_Boundary.png)
-
 ## Project structure
 
 ```
