@@ -20,6 +20,16 @@ engine, stores the history in a database, and generates an HTML report.
 - **History in SQLite**: every run is stored (2 tables, foreign key, constraints)
   and can be queried with SQL: averages, best scores, score by hour of day.
 
+## Diagrams
+
+How data flows through the system:
+
+![Level 0 data flow diagram](docs/Data_Flow_Diagram_Level_0.png)
+
+Which part of the code is responsible for what:
+
+![ECB diagram](docs/ecb-diagram.png)
+
 ## Project structure
 
 ```
