@@ -24,11 +24,11 @@ engine, stores the history in a database, and generates an HTML report.
 
 How data flows through the system:
 
-![Level 0 data flow diagram](docs/Data_Flow_Diagram_Level_0.png)
+![Level 0 data flow diagram](Diagrams/Data_Flow_Diagram_Level_0.png)
 
 Which part of the code is responsible for what:
 
-![ECB diagram](docs/ecb-diagram.png)
+![ECB diagram](Diagrams/Entity_Control_Boundary.png)
 
 ## Project structure
 
