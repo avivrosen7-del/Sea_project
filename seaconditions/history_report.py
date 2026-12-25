@@ -11,7 +11,7 @@ from string import Template
 
 from .database import DB_PATH
 from .html_report import TEMPLATES_DIR, _stat
-from .report import deg_to_compass, is_good, rating_band
+from .report import RATING_BANDS, deg_to_compass, is_good, rating_band
 
 RECENT_LIMIT = 20   # rows in the "last runs" table
 THEME = "night"     # fixed: the history isn't tied to one time of day
@@ -124,11 +124,21 @@ def _card(a: ActivitySummary) -> str:
       <div class="score">{a.average:.1f}<small>/100 avg</small></div>
       <div class="bar"><div style="width:{a.average}%"></div></div>
       <ul class="notes">
-        <li>Best: <b>{a.best}</b> on {_time(a.best_at)}</li>
-        <li>Good runs: <b>{a.good_percent:.0f}%</b></li>
-        <li>Latest: <b>{a.latest}</b></li>
+        <li>Best score: <b>{a.best}</b> on {_time(a.best_at)}</li>
+        <li>Runs rated good: <b>{a.good_percent:.0f}%</b></li>
+        <li>Last run score: <b>{a.latest}</b></li>
       </ul>
     </div>"""
+
+
+def _legend() -> str:
+    items = []
+    top = 100
+    for band in RATING_BANDS:   # sorted from the highest band to the lowest
+        items.append(f'<li><span class="swatch" style="--c:{band.color}"></span>'
+                     f"{band.min_score}-{top} {escape(band.label)}</li>")
+        top = band.min_score - 1
+    return "".join(items)
 
 
 def _score_cell(score: int | None) -> str:
@@ -143,8 +153,8 @@ def _row(run: Run, activities: list[str]) -> str:
     direction = "-" if run.wind_direction is None else deg_to_compass(run.wind_direction)
     cells = "".join(_score_cell(run.scores.get(a)) for a in activities)
     return (f'<tr><th scope="row">{_time(run.timestamp)}</th>'
-            f"<td>{run.wave_height:.2f} m</td><td>{run.wind_speed_kn:.0f} kn</td>"
-            f"<td>{direction}</td>{cells}</tr>\n")
+            f"<td>{run.wave_height:.2f}</td><td>{run.wind_speed_kn:.0f}</td>"
+            f'<td class="divider">{direction}</td>{cells}</tr>\n')
 
 
 def build_history_html(h: History) -> str:
@@ -161,7 +171,8 @@ def build_history_html(h: History) -> str:
         theme=THEME,
         stats=stats,
         cards="".join(_card(a) for a in h.activities),
-        recent_count=len(h.recent),
+        legend=_legend(),
+        activity_count=len(names),
         activity_headers="".join(f'<th scope="col">{escape(n)}</th>' for n in names),
         rows="".join(_row(run, names) for run in h.recent),
     )

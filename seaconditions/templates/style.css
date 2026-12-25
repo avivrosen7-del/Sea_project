@@ -214,7 +214,22 @@ h1 { margin: 0 0 4px; text-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
 .score small { font-size: .9rem; color: var(--muted); font-weight: 400; }
 
 /* ---------- History page ---------- */
-.section { margin: 28px 0 12px; font-size: 1.25rem; text-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+.section { margin: 28px 0 2px; font-size: 1.25rem; text-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+
+.section-note { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
+
+/* Color legend, built from RATING_BANDS */
+.legend {
+  list-style: none;
+  margin: 0 0 10px; padding: 8px 12px;
+  display: flex; flex-wrap: wrap; gap: 6px 14px;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  font-size: .8rem;
+}
+.legend li { display: flex; align-items: center; gap: 6px; }
+.swatch { width: 14px; height: 14px; border-radius: 4px; background: var(--c); }
 
 /* The table scrolls sideways inside its panel, the page itself doesn't */
 .table-wrap {
@@ -227,7 +242,18 @@ h1 { margin: 0 0 4px; text-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
 .runs { width: 100%; border-collapse: separate; border-spacing: 4px; white-space: nowrap; }
 .runs th, .runs td { padding: 6px 10px; text-align: center; }
 .runs thead th { color: var(--muted); font-size: .85rem; font-weight: 600; }
+.runs thead th { white-space: normal; vertical-align: bottom; }
+.runs thead .groups th { color: inherit; font-size: .95rem; text-align: center; }
 .runs tbody th { font-weight: 400; }
+/* Line between the two column groups; it also covers the gaps between rows */
+.runs .divider { position: relative; }
+.runs .divider::after {
+  content: "";
+  position: absolute;
+  top: -2px; bottom: -2px; right: -3px;
+  width: 2px;
+  background: var(--muted);
+}
 .runs th:first-child { text-align: left; }
 .runs .score-cell { background: var(--c); color: #04141b; font-weight: 700; border-radius: 6px; }
 

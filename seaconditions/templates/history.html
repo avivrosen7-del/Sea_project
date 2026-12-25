@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Haifa Marine Monitor - History</title>
+  <title>History Report</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="$theme">
@@ -18,22 +18,32 @@
   </div>
 
   <div class="wrap">
-    <h1>🌊 Haifa Marine Monitor</h1>
-    <div class="sub">History of all stored runs</div>
+    <h1>🌊 History Report</h1>
+    <div class="sub">Haifa Marine Monitor</div>
+
+    <h2 class="section">Stored data</h2>
+    <p class="section-note">Number of runs, first and last date</p>
     <div class="stats">$stats</div>
 
-    <h2 class="section">Activities by average score</h2>
+    <h2 class="section">Summary per activity</h2>
+    <p class="section-note">Based on all stored runs, best average first</p>
     <div class="cards">$cards</div>
 
-    <h2 class="section">Last $recent_count runs</h2>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Last runs">
+    <h2 class="section">Recent measurements</h2>
+    <p class="section-note">Each row is one run, newest first</p>
+    <ul class="legend" aria-label="Score colors">$legend</ul>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Recent measurements">
       <table class="runs">
         <thead>
+          <tr class="groups">
+            <th scope="colgroup" colspan="4" class="divider">Sea conditions</th>
+            <th scope="colgroup" colspan="$activity_count">Activity scores (0-100)</th>
+          </tr>
           <tr>
-            <th scope="col">Time</th>
-            <th scope="col">Waves</th>
-            <th scope="col">Wind</th>
-            <th scope="col">Wind from</th>
+            <th scope="col">Date and time</th>
+            <th scope="col">Wave height (m)</th>
+            <th scope="col">Wind speed (knots)</th>
+            <th scope="col" class="divider">Wind direction</th>
             $activity_headers
           </tr>
         </thead>
