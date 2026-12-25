@@ -1,4 +1,4 @@
-"""Generates the HTML history report from templates/history.html and templates/style.css."""
+"""Generates the HTML history report from templates/history.html and templates/history.css."""
 import shutil
 import sqlite3
 import webbrowser
@@ -14,7 +14,6 @@ from .html_report import TEMPLATES_DIR, _stat
 from .report import RATING_BANDS, deg_to_compass, is_good, rating_band
 
 RECENT_LIMIT = 20   # rows in the "last runs" table
-THEME = "night"     # fixed: the history isn't tied to one time of day
 
 OVERVIEW = "SELECT COUNT(*), MIN(timestamp), MAX(timestamp) FROM readings"
 
@@ -145,8 +144,8 @@ def _score_cell(score: int | None) -> str:
     if score is None:
         return "<td>-</td>"
     band = rating_band(score)
-    return (f'<td class="score-cell" style="--c:{band.color}" '
-            f'title="{escape(band.label)}">{score}</td>')
+    return (f'<td><span class="score-chip" style="--c:{band.color}" '
+            f'title="{escape(band.label)}">{score}</span></td>')
 
 
 def _row(run: Run, activities: list[str]) -> str:
@@ -168,7 +167,6 @@ def build_history_html(h: History) -> str:
 
     template = Template((TEMPLATES_DIR / "history.html").read_text(encoding="utf-8"))
     return template.substitute(
-        theme=THEME,
         stats=stats,
         cards="".join(_card(a) for a in h.activities),
         legend=_legend(),
@@ -190,7 +188,7 @@ def save_history_html(db_path: Path = DB_PATH, out_dir: str = "output",
 
     report = out / "history.html"
     report.write_text(build_history_html(history), encoding="utf-8")
-    shutil.copy(TEMPLATES_DIR / "style.css", out / "style.css")
+    shutil.copy(TEMPLATES_DIR / "history.css", out / "history.css")
 
     if open_browser:
         webbrowser.open(report.as_uri())

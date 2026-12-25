@@ -42,7 +42,7 @@ seaconditions/
   html_report.py         HTML report generator
   history_report.py      HTML history page generator
   database.py            SQLite storage
-  templates/             report.html, history.html + style.css
+  templates/             report.html + style.css, history.html + history.css
 ```
 
 ## Setup

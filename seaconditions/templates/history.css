@@ -1,0 +1,160 @@
+/* Styles for history.html only. The live report uses style.css. */
+:root {
+  color-scheme: light;
+  --bg: #f6f8fa;
+  --panel: #ffffff;
+  --stripe: #f4f7f9;
+  --border: #dde4ea;
+  --text: #1c2b36;
+  --muted: #52636f;
+  --on-color: #04141b;   /* text on top of a rating color */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  padding: 32px 24px;
+}
+
+.wrap { max-width: 960px; margin: 0 auto; }
+h1 { margin: 0 0 4px; }
+.sub { color: var(--muted); }
+
+.section { margin: 36px 0 2px; font-size: 1.25rem; }
+.section-note { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
+
+/* ---------- Stored data ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.stat .label { color: var(--muted); font-size: .85rem; }
+.stat .value { font-size: 1.3rem; font-weight: 600; margin-top: 4px; }
+
+/* ---------- Summary per activity ---------- */
+/* The rating color (--c) is only used for areas. Text is always dark,
+   because some rating colors are too light to read on white. */
+.cards { display: flex; flex-direction: column; gap: 12px; }
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "head  score"
+    "bar   score"
+    "notes score";
+  column-gap: 24px;
+  row-gap: 10px;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+
+.card-head { grid-area: head; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.card h2 { margin: 0; font-size: 1.1rem; }
+
+.badge {
+  background: var(--c);
+  color: var(--on-color);
+  font-weight: 700;
+  font-size: .7rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.bar { grid-area: bar; height: 8px; background: #e3e9ee; border-radius: 999px; overflow: hidden; }
+.bar div { height: 100%; background: var(--c); border-radius: 999px; }
+
+.notes {
+  grid-area: notes;
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 4px 20px;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.notes b { color: var(--text); }
+
+.score { grid-area: score; font-size: 2rem; font-weight: 700; text-align: right; }
+.score small { font-size: .85rem; color: var(--muted); font-weight: 400; }
+
+/* ---------- Recent measurements ---------- */
+.legend {
+  list-style: none;
+  margin: 0 0 12px; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 6px 16px;
+  font-size: .8rem;
+}
+.legend li { display: flex; align-items: center; gap: 6px; }
+.swatch {
+  width: 14px; height: 14px;
+  border-radius: 4px;
+  background: var(--c);
+  border: 1px solid rgba(0, 0, 0, .2);
+}
+
+/* The table scrolls sideways inside its panel, the page itself doesn't */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.runs { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.runs th, .runs td { padding: 10px 14px; text-align: center; }
+.runs th:first-child { text-align: left; }
+.runs thead th {
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 600;
+  white-space: normal;
+  vertical-align: bottom;
+}
+.runs thead .groups th {
+  color: var(--text);
+  font-size: .95rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.runs tbody th { font-weight: 400; }
+.runs tbody tr { border-top: 1px solid var(--border); }
+.runs tbody tr:nth-child(odd) { background: var(--stripe); }
+
+/* Line between the two column groups */
+.runs .divider { border-right: 2px solid #b4c1cb; }
+
+.score-chip {
+  display: inline-block;
+  min-width: 48px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--c);
+  color: var(--on-color);
+  font-weight: 700;
+}
+
+footer { margin-top: 28px; color: var(--muted); font-size: .8rem; text-align: center; }
+
+@media (max-width: 560px) {
+  body { padding: 20px 16px; }
+  .card {
+    grid-template-columns: 1fr;
+    grid-template-areas: "head" "score" "bar" "notes";
+  }
+  .score { text-align: left; font-size: 1.7rem; }
+  .runs th, .runs td { padding: 10px; }
+}
