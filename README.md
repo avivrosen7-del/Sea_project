@@ -19,6 +19,8 @@ engine, stores the history in a database, and generates an HTML report.
   changes by time of day: day, sunset or night.
 - **History in SQLite**: every run is stored (2 tables, foreign key, constraints)
   and can be queried with SQL: averages, best scores, score by hour of day.
+- **HTML history page**: a summary card per activity and a color-coded table of
+  the last 20 runs.
 
 ## Diagrams
 
@@ -38,8 +40,9 @@ seaconditions/
   scoring.py             scoring rules engine
   report.py              terminal report
   html_report.py         HTML report generator
+  history_report.py      HTML history page generator
   database.py            SQLite storage
-  templates/             report.html + style.css
+  templates/             report.html, history.html + style.css
 ```
 
 ## Setup
@@ -53,7 +56,8 @@ pip install -r requirements.txt
 ## Usage
 
 On Windows you can simply double-click `run_report.bat`: it fetches fresh data,
-updates the database and opens the HTML report.
+updates the database and opens the HTML report. Double-click `run_history.bat`
+to open the history page (it doesn't fetch new data).
 
 ```bash
 python main.py                  # terminal report + output/report.html, opens it in the browser
@@ -65,6 +69,8 @@ python main.py --no-save        # don't store this run
 python history.py               # last runs with all scores
 python history.py --summary     # average / best score per activity
 python history.py --hour surf   # average score by hour of day
+python history.py --html        # output/history.html, opens it in the browser
+python history.py --html --no-open   # create the page without opening the browser
 ```
 
 ## Data source and limitations

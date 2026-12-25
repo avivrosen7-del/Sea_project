@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haifa Marine Monitor - History</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="$theme">
+  <div class="scene">
+    <div class="stars"></div>
+    <div class="sun"></div>
+    <div class="moon"></div>
+    <div class="sea">
+      <div class="wave wave1"></div>
+      <div class="wave wave2"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h1>🌊 Haifa Marine Monitor</h1>
+    <div class="sub">History of all stored runs</div>
+    <div class="stats">$stats</div>
+
+    <h2 class="section">Activities by average score</h2>
+    <div class="cards">$cards</div>
+
+    <h2 class="section">Last $recent_count runs</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Last runs">
+      <table class="runs">
+        <thead>
+          <tr>
+            <th scope="col">Time</th>
+            <th scope="col">Waves</th>
+            <th scope="col">Wind</th>
+            <th scope="col">Wind from</th>
+            $activity_headers
+          </tr>
+        </thead>
+        <tbody>
+$rows</tbody>
+      </table>
+    </div>
+    <footer>Data: Open-Meteo</footer>
+  </div>
+</body>
+</html>
