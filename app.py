@@ -21,6 +21,7 @@ URL = f"http://{HOST}:{PORT}/"
 APP_NAME = "Haifa Marine Monitor"   # the title of home.html
 
 BACK_LINK = '<a class="back" href="/">&larr; Home</a>'
+EXPORT_LINK = '<a class="export" href="/export">Export to Excel</a>'
 NOT_SAVED = '<p class="notice">This reading could not be saved to the database.</p>'
 
 app = Flask(__name__, template_folder=str(TEMPLATES_DIR))
@@ -77,7 +78,7 @@ def history():
         return database_error_page(exc)
     if data is None:
         return no_data_page()
-    return build_history_html(data, top=BACK_LINK)
+    return build_history_html(data, top=BACK_LINK + EXPORT_LINK)
 
 
 @app.get("/export")

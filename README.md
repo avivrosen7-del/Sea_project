@@ -75,7 +75,7 @@ Close the terminal window or press Ctrl+C to stop it.
 
 - **Current conditions** fetches fresh data, saves it and shows the live report.
 - **History report** is built from the database each time you open it.
-- **Export to Excel** downloads an .xlsx file with three sheets:
+- **Export to Excel**, a button on the history page, downloads an .xlsx file with three sheets:
   - *Data*: one row per run and activity. To analyze it, click inside the table
     and choose Insert > PivotTable.
   - *Summary*: average score, best score and share of good runs per activity.

@@ -25,6 +25,16 @@ h1 { margin: 0 0 4px; }
 .sub { color: var(--muted); }
 
 .back { display: inline-block; margin-bottom: 12px; color: #0e5f8f; }   /* web app only */
+.export {   /* web app only */
+  float: right;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #0e5f8f;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.export:hover, .export:focus-visible { background: #0a4668; }
 
 .section { margin: 36px 0 2px; font-size: 1.25rem; }
 .section-note { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
