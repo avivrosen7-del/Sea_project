@@ -35,11 +35,11 @@ def main() -> None:
     pd.set_option("display.max_columns", 20)
 
     if not DB_PATH.exists():
-        print("No database yet. Run: python main.py")
+        print("No database yet. Run: python main.py --cli")
         return
     df = load()
     if df.empty:
-        print("The database is empty. Run: python main.py")
+        print("The database is empty. Run: python main.py --cli")
         return
 
     runs = df["timestamp"].nunique()

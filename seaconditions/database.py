@@ -75,6 +75,14 @@ def save_run(c: SeaConditions, scores: list[ActivityScore]) -> bool:
     return True
 
 
+def store_run(c: SeaConditions, scores: list[ActivityScore]) -> tuple[bool, int]:
+    """Save one run and delete old readings: the full "save" step of a run.
+
+    Returns (False if the reading was already saved, number of old readings removed).
+    """
+    return save_run(c, scores), prune_old()
+
+
 def prune_old(days: int = 365) -> int:
     """Delete readings older than `days` (their scores are deleted with them).
 

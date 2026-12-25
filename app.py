@@ -1,25 +1,22 @@
-"""Local web app: the main way to use the project.
-
-    python app.py              start the server and open the browser
-    python app.py --no-open    start the server only
-"""
-import argparse
+"""Local web app: the routes and the server. Start it with: python main.py"""
 import socket
 import sqlite3
-import sys
 import webbrowser
 from threading import Timer
 
+import requests
 from flask import Flask, render_template, send_from_directory
 
 from seaconditions.data_client import DataFetchError, get_conditions
-from seaconditions.database import DB_PATH, prune_old, save_run
+from seaconditions.database import DB_PATH, store_run
 from seaconditions.history_report import build_history_html, load_history
 from seaconditions.html_report import TEMPLATES_DIR, build_html
 from seaconditions.scoring import score_all
 
 HOST = "127.0.0.1"   # this computer only
 PORT = 5000
+URL = f"http://{HOST}:{PORT}/"
+APP_NAME = "Haifa Marine Monitor"   # the title of home.html
 
 BACK_LINK = '<a class="back" href="/">&larr; Home</a>'
 NOT_SAVED = '<p class="notice">This reading could not be saved to the database.</p>'
@@ -51,8 +48,7 @@ def current():
     # A database problem shouldn't hide the report, so only add a notice
     top = BACK_LINK
     try:
-        save_run(conditions, scores)   # skips a reading that is already saved
-        prune_old()
+        store_run(conditions, scores)   # skips a reading that is already saved
     except (sqlite3.Error, OSError) as exc:
         app.logger.error("Saving failed: %s", exc)
         top += NOT_SAVED
@@ -97,24 +93,28 @@ def port_in_use() -> bool:
         return s.connect_ex((HOST, PORT)) == 0
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--no-open", action="store_true",
-                        help="don't open the browser automatically")
-    args = parser.parse_args()
+def already_running() -> bool:
+    """True if the program on our port is this app (and not something else)."""
+    try:
+        return APP_NAME in requests.get(URL, timeout=2).text
+    except requests.RequestException:
+        return False
 
-    url = f"http://{HOST}:{PORT}/"
+
+def run_app(open_browser: bool = True) -> int:
+    """Start the server and open the home page. Called by main.py."""
     if port_in_use():
-        print(f"Port {PORT} is already in use. If the app is already running, open {url}")
-        return 1
+        if not already_running():
+            print(f"Port {PORT} is used by another program. Close it and try again.")
+            return 1
+        print(f"The app is already running: {URL}")
+        if open_browser:
+            webbrowser.open(URL)
+        return 0
 
-    print(f"Sea conditions app: {url}  (press Ctrl+C to stop)")
-    if not args.no_open:
+    print(f"Sea conditions app: {URL}  (press Ctrl+C to stop)")
+    if open_browser:
         # app.run() blocks, so the browser is opened a moment later from a timer
-        Timer(1, webbrowser.open, [url]).start()
+        Timer(1, webbrowser.open, [URL]).start()
     app.run(host=HOST, port=PORT, debug=False)
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

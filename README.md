@@ -32,8 +32,8 @@ How data flows through the system:
 ## Project structure
 
 ```
-app.py                   local web app (Flask)
-main.py                  command line entry point
+main.py                  entry point: opens the web app, or the terminal report with --cli
+app.py                   the web app (Flask): routes and server
 history.py               SQL queries over the stored history
 seaconditions/
   config.py              coordinates and API URLs
@@ -60,11 +60,11 @@ pip install -r requirements.txt
 
 ### Web app
 
-Double-click `run_app.bat`, or run:
+Double-click `run_report.bat`, press Run on `main.py` in VS Code, or run:
 
 ```bash
-python app.py             # start the server and open the browser
-python app.py --no-open   # start the server only
+python main.py             # start the web app and open the home page
+python main.py --no-open   # start the server without opening the browser
 ```
 
 The app runs at http://127.0.0.1:5000 and is only reachable from this computer.
@@ -79,16 +79,15 @@ If you installed the project before the web app was added, run
 
 ### Command line
 
-On Windows you can also double-click `run_report.bat`: it fetches fresh data,
-updates the database and opens the HTML report. Double-click `run_history.bat`
-to open the history page (it doesn't fetch new data).
+The terminal report doesn't need the web app. `run_history.bat` creates the
+history page as a file and opens it (it doesn't fetch new data).
 
 ```bash
-python main.py                  # terminal report + output/report.html, opens it in the browser
-python main.py --no-html        # terminal report only
-python main.py --no-open        # create the HTML report without opening the browser
-python main.py --theme sunset   # force a background theme
-python main.py --no-save        # don't store this run
+python main.py --cli                  # terminal report + output/report.html, opens it in the browser
+python main.py --cli --no-html        # terminal report only
+python main.py --cli --no-open        # create the HTML report without opening the browser
+python main.py --cli --theme sunset   # force a background theme
+python main.py --cli --no-save        # don't store this run
 
 python history.py               # last runs with all scores
 python history.py --summary     # average / best score per activity

@@ -53,7 +53,7 @@ def show(value) -> str:
 def last_runs(conn, limit: int) -> None:
     readings = conn.execute(RECENT_READINGS, (limit,)).fetchall()
     if not readings:
-        print("No data yet. Run: python main.py")
+        print("No data yet. Run: python main.py --cli")
         return
 
     # The "?" marks are generated, the values are still passed as parameters
@@ -84,7 +84,7 @@ def summary(conn) -> None:
                          deterministic=True)
     rows = conn.execute(SUMMARY).fetchall()
     if not rows:
-        print("No data yet. Run: python main.py")
+        print("No data yet. Run: python main.py --cli")
         return
     print(f"{'Activity':<28}{'Runs':>6}{'Avg':>8}{'Best':>6}{'Good':>6}")
     for activity, runs, avg, best, good in rows:
@@ -109,7 +109,7 @@ def html_page(open_browser: bool) -> int:
         print(f"Database error: {exc}")
         return 1
     if path is None:
-        print("No data yet. Run: python main.py")
+        print("No data yet. Run: python main.py --cli")
         return 1
     print(f"HTML history report saved: {path}")
     return 0
@@ -131,7 +131,7 @@ def main() -> int:
     args = parser.parse_args()
 
     if not DB_PATH.exists():
-        print("No database yet. Run: python main.py")
+        print("No database yet. Run: python main.py --cli")
         # An error code keeps the run_history.bat window open
         return 1 if args.html else 0
 
