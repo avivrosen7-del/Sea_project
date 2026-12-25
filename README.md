@@ -22,6 +22,8 @@ engine, stores the history in a database, and generates an HTML report.
   and can be queried with SQL: averages, best scores, score by hour of day.
 - **HTML history page**: a summary card per activity and a color-coded table of
   the last 20 runs.
+- **Excel export**: all stored data as a filterable table that is ready for a pivot
+  table, plus a summary and the average score by hour.
 
 ## Diagrams
 
@@ -43,6 +45,7 @@ seaconditions/
   report.py              terminal report
   html_report.py         HTML report generator
   history_report.py      HTML history page generator
+  excel_export.py        Excel (.xlsx) export
   database.py            SQLite storage
   templates/             report.html + style.css, history.html + history.css,
                          home.html, message.html + home.css (web app)
@@ -72,10 +75,15 @@ Close the terminal window or press Ctrl+C to stop it.
 
 - **Current conditions** fetches fresh data, saves it and shows the live report.
 - **History report** is built from the database each time you open it.
+- **Export to Excel** downloads an .xlsx file with three sheets:
+  - *Data*: one row per run and activity. To analyze it, click inside the table
+    and choose Insert > PivotTable.
+  - *Summary*: average score, best score and share of good runs per activity.
+  - *By hour*: average score by hour and activity, with a color scale.
 - **Forecast report** is coming soon.
 
-If you installed the project before the web app was added, run
-`pip install -r requirements.txt` again to get Flask.
+If you installed an earlier version of the project, run
+`pip install -r requirements.txt` again to get the new packages.
 
 ### Command line
 

@@ -2,13 +2,15 @@
 import socket
 import sqlite3
 import webbrowser
+from datetime import date
 from threading import Timer
 
 import requests
-from flask import Flask, render_template, send_from_directory
+from flask import Flask, render_template, send_file, send_from_directory
 
 from seaconditions.data_client import DataFetchError, get_conditions
 from seaconditions.database import DB_PATH, store_run
+from seaconditions.excel_export import build_excel
 from seaconditions.history_report import build_history_html, load_history
 from seaconditions.html_report import TEMPLATES_DIR, build_html
 from seaconditions.scoring import score_all
@@ -31,6 +33,17 @@ def message_page(title: str, text: str, status: int):
 @app.get("/")
 def home():
     return render_template("home.html")
+
+
+def no_data_page():
+    return message_page("No history yet",
+                        "Open \"Current conditions\" once to store the first reading.", 200)
+
+
+def database_error_page(exc: sqlite3.Error):
+    app.logger.error("Reading the history failed: %s", exc)
+    return message_page("Can't read the history",
+                        "There is a problem with the database file.", 500)
 
 
 @app.get("/current")
@@ -61,13 +74,23 @@ def history():
     try:
         data = load_history(DB_PATH) if DB_PATH.exists() else None
     except sqlite3.Error as exc:
-        app.logger.error("Reading the history failed: %s", exc)
-        return message_page("Can't read the history",
-                            "There is a problem with the database file.", 500)
+        return database_error_page(exc)
     if data is None:
-        return message_page("No history yet",
-                            "Open \"Current conditions\" once to store the first reading.", 200)
+        return no_data_page()
     return build_history_html(data, top=BACK_LINK)
+
+
+@app.get("/export")
+def export():
+    """Download the whole history as an Excel file, built in memory."""
+    try:
+        file = build_excel(DB_PATH) if DB_PATH.exists() else None
+    except sqlite3.Error as exc:
+        return database_error_page(exc)
+    if file is None:
+        return no_data_page()
+    return send_file(file, as_attachment=True,
+                     download_name=f"sea_history_{date.today():%Y-%m-%d}.xlsx")
 
 
 @app.get('/<any("style.css", "history.css", "home.css"):filename>')

@@ -15,13 +15,13 @@ from seaconditions.scoring import score_all
 
 
 def web_app(open_browser: bool) -> int:
-    # Imported here so that --cli also works without Flask
+    # Imported here so that --cli also works without Flask and openpyxl
     try:
         from app import run_app
     except ModuleNotFoundError as exc:
-        if exc.name != "flask":
+        if exc.name not in ("flask", "openpyxl"):
             raise
-        print("Flask is not installed. Run: pip install -r requirements.txt")
+        print(f"{exc.name} is not installed. Run: pip install -r requirements.txt")
         return 1
     return run_app(open_browser)
 
