@@ -114,6 +114,10 @@ body.night .stars { display: block; }
 h1 { margin: 0 0 4px; text-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
 .sub { color: var(--muted); margin-bottom: 20px; }
 
+/* Only used by the web app (app.py) */
+.back { display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 999px; background: var(--panel); color: inherit; }
+.notice { margin: 0 0 12px; padding: 8px 14px; border-radius: 10px; background: var(--panel); }
+
 /* Current conditions */
 .stats {
   display: grid;

@@ -50,7 +50,8 @@ def _card(s: ActivityScore) -> str:
 
 
 def build_html(c: SeaConditions, scores: list[ActivityScore],
-               theme: str | None = None) -> str:
+               theme: str | None = None, top: str = "") -> str:
+    """`top` is optional HTML above the title (the web app's back link)."""
     theme = theme or pick_theme(c)
 
     # The arrow points where the wind is blowing TO (opposite of the "from" bearing)
@@ -74,6 +75,7 @@ def build_html(c: SeaConditions, scores: list[ActivityScore],
 
     template = Template((TEMPLATES_DIR / "report.html").read_text(encoding="utf-8"))
     return template.substitute(
+        top=top,
         updated=f"{c.timestamp:%d/%m/%Y %H:%M}",
         theme=theme,
         theme_label=THEME_LABEL[theme],

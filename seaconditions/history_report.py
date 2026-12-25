@@ -156,7 +156,8 @@ def _row(run: Run, activities: list[str]) -> str:
             f'<td class="divider">{direction}</td>{cells}</tr>\n')
 
 
-def build_history_html(h: History) -> str:
+def build_history_html(h: History, top: str = "") -> str:
+    """`top` is optional HTML above the title (the web app's back link)."""
     stats = "".join([
         _stat("Runs", str(h.runs)),
         _stat("First run", _time(h.first)),
@@ -167,6 +168,7 @@ def build_history_html(h: History) -> str:
 
     template = Template((TEMPLATES_DIR / "history.html").read_text(encoding="utf-8"))
     return template.substitute(
+        top=top,
         stats=stats,
         cards="".join(_card(a) for a in h.activities),
         legend=_legend(),

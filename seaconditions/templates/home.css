@@ -1,0 +1,38 @@
+/* Styles for the web app's own pages: home.html and message.html */
+:root { color-scheme: light; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #1c2b36;
+  background: #f6f8fa;
+  padding: 12vh 24px 32px;
+}
+
+.wrap { max-width: 520px; margin: 0 auto; }
+h1 { margin: 0 0 4px; }
+.sub { margin: 0 0 28px; color: #52636f; }
+
+.options { display: flex; flex-direction: column; gap: 12px; }
+.option {
+  display: block;
+  width: 100%;
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid #dde4ea;
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+.option b { display: block; font-size: 1.1rem; }
+.option span { color: #52636f; font-size: .9rem; }
+a.option:hover, a.option:focus-visible { border-color: #0e5f8f; box-shadow: 0 0 0 1px #0e5f8f; outline: none; }
+.option:disabled { background: transparent; border-style: dashed; color: #52636f; cursor: not-allowed; }
+
+.back { color: #0e5f8f; }
+
+footer { margin-top: 28px; color: #52636f; font-size: .8rem; text-align: center; }

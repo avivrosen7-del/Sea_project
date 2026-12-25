@@ -6,6 +6,7 @@ engine, stores the history in a database, and generates an HTML report.
 
 ## Features
 
+- **Local web app** (Flask): one home page for the live report and the history.
 - **Data collection** from the free [Open-Meteo](https://open-meteo.com/) Marine
   and Forecast APIs: wave height/direction/period, swell, wind speed, wind
   direction, gusts and sunset time.
@@ -31,7 +32,8 @@ How data flows through the system:
 ## Project structure
 
 ```
-main.py                  entry point
+app.py                   local web app (Flask)
+main.py                  command line entry point
 history.py               SQL queries over the stored history
 seaconditions/
   config.py              coordinates and API URLs
@@ -42,7 +44,8 @@ seaconditions/
   html_report.py         HTML report generator
   history_report.py      HTML history page generator
   database.py            SQLite storage
-  templates/             report.html + style.css, history.html + history.css
+  templates/             report.html + style.css, history.html + history.css,
+                         home.html, message.html + home.css (web app)
 ```
 
 ## Setup
@@ -55,7 +58,28 @@ pip install -r requirements.txt
 
 ## Usage
 
-On Windows you can simply double-click `run_report.bat`: it fetches fresh data,
+### Web app
+
+Double-click `run_app.bat`, or run:
+
+```bash
+python app.py             # start the server and open the browser
+python app.py --no-open   # start the server only
+```
+
+The app runs at http://127.0.0.1:5000 and is only reachable from this computer.
+Close the terminal window or press Ctrl+C to stop it.
+
+- **Current conditions** fetches fresh data, saves it and shows the live report.
+- **History report** is built from the database each time you open it.
+- **Forecast report** is coming soon.
+
+If you installed the project before the web app was added, run
+`pip install -r requirements.txt` again to get Flask.
+
+### Command line
+
+On Windows you can also double-click `run_report.bat`: it fetches fresh data,
 updates the database and opens the HTML report. Double-click `run_history.bat`
 to open the history page (it doesn't fetch new data).
 
